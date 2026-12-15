@@ -16,9 +16,11 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
   <script is:inline>
-    if (new Date() >= new Date('2026-12-21T00:00:00-05:00')) {
-      document.getElementById('christmas-anniversary')?.remove();
-    }
+    const expiration = new Date('2026-12-21T00:00:00-05:00').getTime();
+    const remaining = expiration - Date.now();
+    const removeBanner = () => document.getElementById('christmas-anniversary')?.remove();
+    if (remaining <= 0) removeBanner();
+    else setTimeout(removeBanner, remaining);
   </script>
 
   <!-- Hero -->
