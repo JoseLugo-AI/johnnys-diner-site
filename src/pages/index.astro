@@ -104,8 +104,9 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Gift cards -->
-  <section id="gift-cards" class="px-4 py-12" style="background:repeating-linear-gradient(135deg,#fff8f2 0 28px,#ffd1d7 28px 56px);">
-    <div class="max-w-4xl mx-auto bg-[#fff4e8] border-4 border-[#b50920] rounded-3xl shadow-lg p-6 md:p-10 flex flex-col md:flex-row items-center gap-8">
+  <section id="gift-cards" class="relative" style="background:#fff8f2;">
+    <img src="/gift-card-banner.webp" alt="Gift cards available at Johnny's Diner Curry Ford" class="block w-full h-auto" loading="lazy" onload="document.getElementById('gift-card-fallback').style.display='none';" onerror="this.style.display='none';" />
+    <div id="gift-card-fallback" class="max-w-4xl mx-auto bg-[#fff4e8] border-4 border-[#b50920] rounded-3xl shadow-lg p-6 md:p-10 flex flex-col md:flex-row items-center gap-8">
       <div aria-hidden="true" class="w-52 shrink-0 rounded-xl bg-[#b50920] text-[#fff4e8] shadow-lg p-3 rotate-[-5deg]">
         <div class="border-2 border-[#fff4e8] rounded-lg text-center px-3 py-6">
           <p class="font-display text-2xl">Johnny's Diner</p>
@@ -120,7 +121,7 @@ import Layout from '../layouts/Layout.astro';
         <p class="font-bold text-[#b50920]">Available for purchase in-store.</p>
       </div>
     </div>
-  </section>
+    </section>
 
   <!-- Awards -->
   <section class="bg-diner-red relative overflow-hidden py-16 md:py-24">
